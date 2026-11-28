@@ -1,0 +1,4 @@
+attribution_id,organization_name,is_producer,is_operator,is_authority,attribution_url
+osm,"(c) OpenStreetMap contributors, ODbL 1.0 (stop coordinates; fare distance bands)",1,0,0,https://www.openstreetmap.org/copyright
+cr,"Central Railway (operator); fare table per Railway Board Commercial Circular 24 of 2025, Ministry of Railways, Government of India",0,1,1,https://cr.indianrailways.gov.in/
+ttx,Pune-Suburban-Rail-GTFS contributors (unofficial compilation),1,0,0,https://github.com/TracksideTransport/Pune-Suburban-Rail-GTFS

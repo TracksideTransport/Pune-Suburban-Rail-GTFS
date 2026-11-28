@@ -1,0 +1,497 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T22:55:32Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 276569986,
+  "lat": 18.7503694,
+  "lon": 73.4069436,
+  "tags": {
+    "internet_access": "no",
+    "name": "Lonavala",
+    "name:en": "Lonavala",
+    "name:hi": "लोनावला",
+    "name:ja": "ローナーヴァラー",
+    "name:mr": "लोणावळा",
+    "network": "IR",
+    "operator": "CR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "LNL",
+    "train": "yes",
+    "wikidata": "Q6669650",
+    "wikipedia": "en:Lonavala railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 343304315,
+  "lat": 18.5288773,
+  "lon": 73.8744146,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housenumber": "Near Jahangir Hospital",
+    "addr:street": "Sassoon Marg",
+    "internet_access": "wlan",
+    "name": "Pune Junction",
+    "name:en": "Pune Junction",
+    "name:hi": "पुणे जंक्शन",
+    "name:mr": "पुणे जंक्शन",
+    "name:ta": "पुणे जंक्शन",
+    "network": "IR",
+    "operator": "CR",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "PUNE",
+    "ref": "PUNE",
+    "short_name": "Pune Jn.",
+    "short_name:hi": "पुणे जं",
+    "short_name:mr": "पुणे जं",
+    "short_name:ta": "पुणे जं",
+    "train": "yes",
+    "wikidata": "Q3632576"
+  }
+},
+{
+  "type": "node",
+  "id": 506280911,
+  "lat": 18.7442145,
+  "lon": 73.4801637,
+  "tags": {
+    "internet_access": "no",
+    "name": "Malavli",
+    "name:en": "Malavli",
+    "name:mr": "मळवली",
+    "network": "IR",
+    "operator": "CR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "MVL",
+    "train": "yes",
+    "wikidata": "Q15244125",
+    "wikipedia": "en:Malavli railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 533754608,
+  "lat": 18.7548469,
+  "lon": 73.3767092,
+  "tags": {
+    "internet_access": "no",
+    "name": "Khandala",
+    "name:en": "Khandala",
+    "name:hi": "खंडाला",
+    "name:mr": "खंडाळा बोगदा",
+    "network": "IR",
+    "operator": "CR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "KAD",
+    "train": "yes",
+    "wikidata": "Q17064864",
+    "wikipedia": "en:Khandala railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 674690242,
+  "lat": 18.5641718,
+  "lon": 73.8404533,
+  "tags": {
+    "name": "Khadki",
+    "name:mr": "खडकी",
+    "ref": "KK",
+    "wikidata": "Q6398920",
+    "wikipedia": "en:Khadki railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 691259390,
+  "lat": 18.6080927,
+  "lon": 73.8208678,
+  "tags": {
+    "internet_access": "no",
+    "name": "Kasarwadi",
+    "name:mr": "कासारवाडी",
+    "network": "IR",
+    "operator": "CR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "KSWD",
+    "train": "yes",
+    "wikidata": "Q15234068",
+    "wikipedia": "en:Kasarwadi railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 763549837,
+  "lat": 18.5325915,
+  "lon": 73.8513115,
+  "tags": {
+    "internet_access": "no",
+    "name": "Shivajinagar",
+    "name:mr": "शिवाजीनगर",
+    "network": "IR",
+    "operator": "CR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "SVJR",
+    "train": "yes",
+    "wikidata": "Q14475834",
+    "wikimedia_commons": "File:Shivajinagar Pune railway station illuminated.jpg",
+    "wikipedia": "en:Shivajinagar railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 2257797308,
+  "lat": 18.5281480,
+  "lon": 73.8939317,
+  "tags": {
+    "internet_access": "no",
+    "name": "Ghorpuri",
+    "name:mr": "घोरपडी",
+    "network": "IR",
+    "operator": "CR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "GPR",
+    "train": "yes",
+    "wikidata": "Q18125106"
+  }
+},
+{
+  "type": "node",
+  "id": 2432308147,
+  "lat": 18.5814473,
+  "lon": 73.8326856,
+  "tags": {
+    "internet_access": "no",
+    "name": "Dapodi",
+    "network": "Pune Metro",
+    "operator": "Central Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "DAPD",
+    "train": "yes",
+    "wikidata": "Q15212786",
+    "wikipedia": "en:Dapodi railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 2432308277,
+  "lat": 18.6229526,
+  "lon": 73.8025117,
+  "tags": {
+    "internet_access": "no",
+    "name": "Pimpri",
+    "name:azb": "پیمپری",
+    "name:be": "Пімпры",
+    "name:de": "Pimpri",
+    "name:el": "Πίμπρι",
+    "name:en": "Pimpri",
+    "name:es": "Pimpri",
+    "name:hi": "पिंपरी",
+    "name:ks": "پمپری",
+    "name:mr": "पिंपरी",
+    "name:sr": "Пимпри",
+    "name:uk": "Пімпрі",
+    "name:ur": "پمپری",
+    "network": "IR",
+    "operator": "CR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "PMP",
+    "train": "yes",
+    "wikidata": "Q7194727",
+    "wikipedia": "en:Pimpri railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 2432308544,
+  "lat": 18.6403548,
+  "lon": 73.7917128,
+  "tags": {
+    "internet_access": "no",
+    "name": "Chinchwad",
+    "name:azb": "چینچواد",
+    "name:be": "Чынчвад",
+    "name:el": "Τσιντσβάντ",
+    "name:es": "Chinchwad",
+    "name:fa": "چینچواد",
+    "name:ks": "چنچواڑ",
+    "name:mr": "चिंचवड",
+    "name:sr": "Чинчвад",
+    "name:uk": "Чинчвад",
+    "name:ur": "چنچواڑ",
+    "network": "IR",
+    "operator": "CR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "CCH",
+    "train": "yes",
+    "wikidata": "Q5100317",
+    "wikipedia": "en:Chinchwad railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 2432308802,
+  "lat": 18.6486364,
+  "lon": 73.7647160,
+  "tags": {
+    "addr:city": "pimpri chinhwad",
+    "addr:housenumber": "ganga nagar road",
+    "addr:postcode": "411044",
+    "addr:street": "pradhikaran, nigdi",
+    "description": "Akurdi Railway Station, pradhikaran,nigdi,pune",
+    "internet_access": "no",
+    "name": "Akurdi",
+    "network": "IR",
+    "operator": "CR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "AKRD",
+    "train": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q15178790",
+    "wikipedia": "en:Akurdi railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 2539975310,
+  "lat": 18.5269670,
+  "lon": 73.9278252,
+  "tags": {
+    "internet_access": "no",
+    "name": "Hadapsar",
+    "name:hi": "हड़पसर",
+    "name:mr": "हडपसर",
+    "network": "IR",
+    "operator": "CR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "HDP",
+    "train": "yes",
+    "wikidata": "Q18125398",
+    "wikipedia": "en:Hadapsar railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 5764399442,
+  "lat": 18.6800470,
+  "lon": 73.7343306,
+  "tags": {
+    "internet_access": "no",
+    "name": "Dehu Road",
+    "network": "IR",
+    "operator": "CR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "DEHR",
+    "train": "yes",
+    "wikidata": "Q15213513",
+    "wikipedia": "en:Dehu Road railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 5764400556,
+  "lat": 18.7009452,
+  "lon": 73.7080003,
+  "tags": {
+    "internet_access": "no",
+    "name": "Begdewadi",
+    "name:en": "Begdewadi",
+    "name:hi": "बेगड़ेवाड़ी",
+    "network": "IR",
+    "operator": "CR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "BGWI",
+    "train": "yes",
+    "wikidata": "Q15198094",
+    "wikipedia": "en:Begdewadi railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 5764400577,
+  "lat": 18.7351057,
+  "lon": 73.6720899,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "410507",
+    "internet_access": "no",
+    "name": "Talegaon",
+    "name:en": "Talegaon",
+    "name:hi": "तलेगाँव",
+    "name:mr": "तळेगाव",
+    "network": "Indian Railways",
+    "operator": "Central Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "TGN",
+    "train": "yes",
+    "wikidata": "Q16901089",
+    "wikipedia": "en:Talegaon railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 5764400593,
+  "lat": 18.7425866,
+  "lon": 73.6366603,
+  "tags": {
+    "internet_access": "no",
+    "name": "Vadgaon",
+    "name:mr": "वडगाव",
+    "network": "Indian Railways",
+    "operator": "Central Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "VDN",
+    "train": "yes",
+    "wikidata": "Q16902449"
+  }
+},
+{
+  "type": "node",
+  "id": 5764400632,
+  "lat": 18.7669374,
+  "lon": 73.5524324,
+  "tags": {
+    "internet_access": "no",
+    "name": "Kamshet",
+    "name:en": "Kamshet",
+    "name:hi": "कामशेत",
+    "name:mr": "कामशेत",
+    "network": "Indian Railways",
+    "operator": "Central Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "KMST",
+    "train": "yes",
+    "wikidata": "Q15233325",
+    "wikipedia": "en:Kamshet railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 5764400645,
+  "lat": 18.7620969,
+  "lon": 73.5940460,
+  "tags": {
+    "internet_access": "no",
+    "name": "Kanhe",
+    "name:en": "Kanhe",
+    "name:mr": "कान्हे",
+    "network": "Indian Railways",
+    "operator": "Central Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "KNHE",
+    "train": "yes",
+    "wikidata": "Q15233505",
+    "wikipedia": "en:Kanhe railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 6586492676,
+  "lat": 18.7213273,
+  "lon": 73.6962042,
+  "tags": {
+    "internet_access": "no",
+    "name": "Ghorawadi",
+    "network": "IR",
+    "operator": "CR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "GRWD",
+    "train": "yes",
+    "wikidata": "Q15221629",
+    "wikipedia": "en:Ghorawadi railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 7944597693,
+  "lat": 18.5492369,
+  "lon": 73.9058662,
+  "tags": {
+    "construction": "station",
+    "name": "Kalyani Nagar Station",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11760955738,
+  "lat": 18.4806742,
+  "lon": 73.9435018,
+  "tags": {
+    "name": "Saswad Road Station",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13629225866,
+  "lat": 18.7367437,
+  "lon": 73.6705457,
+  "tags": {
+    "name": "Talegaon Railway Station",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13644823988,
+  "lat": 18.6482198,
+  "lon": 73.7648994,
+  "tags": {
+    "name": "Akurdi Railway Station",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 2883547,
+  "center": {
+    "lat": 18.5636786,
+    "lon": 73.8405945
+  },
+  "tags": {
+    "name": "Khadki",
+    "name:mr": "खडकी",
+    "operator": "Indian Railways",
+    "public_transport": "stop_area",
+    "ref": "KK",
+    "type": "public_transport"
+  }
+}
+
+  ]
+}

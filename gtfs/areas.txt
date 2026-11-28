@@ -1,0 +1,18 @@
+area_id,area_name
+PUNE,Pune Junction
+SVJR,Shivajinagar
+KK,Khadki
+DAPD,Dapodi
+KSWD,Kasarwadi
+PMP,Pimpri
+CCH,Chinchwad
+AKRD,Akurdi
+DEHR,Dehu Road
+BGWI,Begdewadi
+GRWD,Ghorawadi
+TGN,Talegaon
+VDN,Vadgaon
+KNHE,Kanhe
+KMST,Kamshet
+MVL,Malavli
+LNL,Lonavala

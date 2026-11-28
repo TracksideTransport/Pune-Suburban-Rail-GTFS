@@ -1,0 +1,4 @@
+fare_product_id,fare_product_name,rider_category_id,amount,currency
+SUB_2ND_5,Second Class suburban single journey (unreserved),adult,5.00,INR
+SUB_2ND_10,Second Class suburban single journey (unreserved),adult,10.00,INR
+SUB_2ND_15,Second Class suburban single journey (unreserved),adult,15.00,INR

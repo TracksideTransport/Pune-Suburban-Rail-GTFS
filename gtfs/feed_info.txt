@@ -1,0 +1,2 @@
+feed_publisher_name,feed_publisher_url,feed_lang,feed_start_date,feed_end_date,feed_version,feed_contact_url
+"Pune-Suburban-Rail-GTFS contributors (UNOFFICIAL, not affiliated with Indian Railways, Central Railway, CRIS or IRCTC). Stop locations (c) OpenStreetMap contributors, ODbL 1.0",https://github.com/TracksideTransport/Pune-Suburban-Rail-GTFS,en,20261128,20271127,ps-20261128,https://github.com/TracksideTransport/Pune-Suburban-Rail-GTFS

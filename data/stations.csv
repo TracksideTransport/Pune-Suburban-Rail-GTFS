@@ -1,0 +1,18 @@
+station_code,stop_name,osm_node,osm_name,lat_lon_source
+PUNE,Pune Junction,343304315,Pune Junction,node
+SVJR,Shivajinagar,763549837,Shivajinagar,node
+KK,Khadki,674690242,Khadki,node
+DAPD,Dapodi,2432308147,Dapodi,node
+KSWD,Kasarwadi,691259390,Kasarwadi,node
+PMP,Pimpri,2432308277,Pimpri,node
+CCH,Chinchwad,2432308544,Chinchwad,node
+AKRD,Akurdi,2432308802,Akurdi,node
+DEHR,Dehu Road,5764399442,Dehu Road,node
+BGWI,Begdewadi,5764400556,Begdewadi,node
+GRWD,Ghorawadi,6586492676,Ghorawadi,node
+TGN,Talegaon,5764400577,Talegaon,node
+VDN,Vadgaon,5764400593,Vadgaon,node
+KNHE,Kanhe,5764400645,Kanhe,node
+KMST,Kamshet,5764400632,Kamshet,node
+MVL,Malavli,506280911,Malavli,node
+LNL,Lonavala,276569986,Lonavala,node
