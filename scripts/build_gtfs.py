@@ -52,7 +52,7 @@ pairs = rd(D('fares', 'pair_fares.csv'))
 CLS = {'second': 'Second class', 'first': 'First class'}
 prods = sorted({(c, int(p[c])) for p in pairs for c in CLS})
 wr('rider_categories.txt', ['rider_category_id', 'rider_category_name', 'is_default_fare_category', 'eligibility_url'], [['adult', 'Adult', 1, '']])
-MEDIA = [('paper_ticket', 'Journey ticket (booking office or ATVM)', 1), ('uts_app', 'UTS', 4)]  # as in Mumbai-Suburban-Rail-GTFS
+MEDIA = [('paper_ticket', 'Journey ticket (booking office or ATVM)', 1), ('railone_app', 'RailOne app', 4)]  # as in Mumbai-Suburban-Rail-GTFS; RailOne replaced UTS on Mobile on 1 Mar 2026
 wr('fare_media.txt', ['fare_media_id', 'fare_media_name', 'fare_media_type'], [[m, n, t] for m, n, t in MEDIA])
 wr('fare_products.txt', ['fare_product_id', 'fare_product_name', 'rider_category_id', 'fare_media_id', 'amount', 'currency'],
    [[f'sj_{c}_{a}', f'{CLS[c]} single journey \u20b9{a}', 'adult', m, f'{a:.2f}', 'INR'] for c, a in prods for m, _, _ in MEDIA])

@@ -44,7 +44,7 @@ Indian Railways charges on its own station-distance table, which could not be ob
 Same model as the Mumbai feed (`docs/fare_method.md` there), for one network.
 
 - `fare_leg_rules.txt`: 544 rules, one per directed pair and class (network `pune_suburban`, areas = stations).
-- `fare_products.txt`: 20 rows = 10 amounts (3 Second, 7 First) x 2 media. `fare_media.txt`: `paper_ticket` (type 1: booking office or ATVM) and `uts_app` (type 4: mobile app). Both media are priced the same, as in Mumbai. The Central Railway portal now links the RailOne app for unreserved tickets; the feed keeps the Mumbai media ids and names.
+- `fare_products.txt`: 20 rows = 10 amounts (3 Second, 7 First) x 2 media. `fare_media.txt`: `paper_ticket` (type 1: booking office or ATVM) and `railone_app` (type 4: the RailOne mobile app). Both media are priced the same, as in Mumbai. RailOne is the official Indian Railways app for unreserved (including suburban) tickets; it replaced the UTS on Mobile app on 1 March 2026 (Ministry of Railways / CRIS notice; PIB 18 Mar 2026), so the medium is `railone_app`, not `uts_app`. Same price on both media, as in Mumbai.
 - `networks.txt` / `route_networks.txt`: network `pune_suburban` = route `PUNE_LNL`.
 - `fare_leg_join_rules.txt`: `pune_suburban` to `pune_suburban`. Pune is one line, so this only matters for journeys that change trains at an intermediate station: a trip on a short working (21 of the 42 trips start or end at Shivajinagar or Talegaon) followed by a through train is priced as one ticket on the end-to-end pair, not as two. `fare_transfer_rules` are deliberately not used (they would add a transfer fare to each leg's fare).
 
