@@ -19,7 +19,7 @@ A community GTFS feed for the **Pune Suburban Railway** (Central Railway EMU loc
 |---|---|
 | Stations | **17** (`PUNE` `SVJR` `KK` `DAPD` `KSWD` `PMP` `CCH` `AKRD` `DEHR` `BGWI` `GRWD` `TGN` `VDN` `KNHE` `KMST` `MVL` `LNL`). Names and codes from Wikipedia ([rev 1386361377](https://en.wikipedia.org/w/index.php?oldid=1386361377), 18 Nov 2026), matching the OSM `ref` tags. Coordinates from OpenStreetMap (OSM base 28 Nov 2026 22:57 UTC). Khandala (`KDL`) is on the Mumbai ghat line and not served by the locals, so it is left out. |
 | Route | `PUNE_LNL` Pune Junction - Lonavala, one network `pune_suburban` |
-| Fares | **Second and First Class, adult single journey, every station pair**: 272 directed pairs, 10 `fare_products` (`sj_second_5`/`10`/`15`, `sj_first_25`/`35`/`55`/`80`/`85`/`90`/`95`), 544 `fare_leg_rules`. Computed, see [`docs/fares.md`](docs/fares.md) |
+| Fares | **Second and First Class, adult single journey, every station pair**: 272 directed pairs, 10 fare amounts (`sj_second_5`/`10`/`15`, `sj_first_25`/`35`/`55`/`80`/`85`/`90`/`95`), each sold as a paper ticket or on UTS at the same price = 20 `fare_products` rows, 544 `fare_leg_rules`, 2 `fare_media`, 1 network, 1 `fare_leg_join_rules` row. Computed, see [`docs/fares.md`](docs/fares.md) |
 | Timetable | **42 trips** (21 each way), 652 stop times, from the official Central Railway "Pune-Lonavla-Pune Time Table w.e.f. 01.01.2026". By origin and terminus: Pune Junction - Lonavala 21, Shivajinagar - Lonavala 13, Pune Junction - Talegaon 7, Shivajinagar - Talegaon 1; two down trains (`99821`, `99831`) run through some stations. Every train is published as running **daily** (the sheet gives no running days). Details: [`data/timetables/SOURCES.md`](data/timetables/SOURCES.md) |
 | Shapes | 2 (`shp_up`, `shp_down`): the OSM main-line track between Pune Junction and Lonavala, 486 points, 63.9 km |
 | Validation | MobilityData gtfs-validator **8.0.1**, `--country_code in`: **0 errors, 0 warnings, 0 infos**. Report in `release/validation/`. |
@@ -29,9 +29,14 @@ A community GTFS feed for the **Pune Suburban Railway** (Central Railway EMU loc
 
 ## GTFS Fares v2 model
 
+Same structure as [Mumbai-Suburban-Rail-GTFS](https://github.com/TracksideTransport/Mumbai-Suburban-Rail-GTFS):
+
 - `areas.txt` / `stop_areas.txt`: one area per station (same id as the `stop_id`).
+- `networks.txt` / `route_networks.txt`: network `pune_suburban` contains route `PUNE_LNL` (so `routes.txt` has no `network_id`).
 - `fare_leg_rules.txt`: one rule per ordered station pair and class, `network_id` `pune_suburban`, pointing at a fare product.
-- `rider_categories.txt`: `adult` (default). `fare_products.txt`: one product per fare amount, with `rider_category_id` `adult`.
+- `fare_media.txt`: `paper_ticket` (booking office / ATVM journey ticket) and `uts_app` (UTS mobile ticket). Every fare product is offered on both media at the same price (as Mumbai models it).
+- `rider_categories.txt`: `adult` (default). `fare_products.txt`: one product per class and amount and medium, with `rider_category_id` `adult`.
+- `fare_leg_join_rules.txt`: consecutive legs on `pune_suburban` are one effective leg, so a journey that changes between short-working and through trains (for example a Shivajinagar or Talegaon short, then a Lonavala train) is priced as one end-to-end ticket from the first boarding to the last alighting station. This is the approach Mumbai uses; no `fare_transfer_rules` are defined, because those add a second fare on top of the first.
 - Charged distance: the fare is set by the distance slab. The fare table is in `data/fares/suburban_fare_table_2025-12-26.csv`; each pair's OSM distance, chargeable km and fares are in `data/fares/pair_fares.csv`. GTFS has no standard field for tariff distance, so it is documented, not encoded.
 
 ### Fare source

@@ -1,2 +1,2 @@
-route_id,agency_id,route_short_name,route_long_name,route_type,network_id
-PUNE_LNL,CR,Pune-Lonavla,"Pune Junction - Lonavala (suburban EMU, all stations)",2,pune_suburban
+route_id,agency_id,route_short_name,route_long_name,route_type
+PUNE_LNL,CR,Pune-Lonavla,"Pune Junction - Lonavala (suburban EMU, all stations)",2

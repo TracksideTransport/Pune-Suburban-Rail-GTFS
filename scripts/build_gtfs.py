@@ -23,8 +23,10 @@ wr('agency.txt', ['agency_id', 'agency_name', 'agency_url', 'agency_timezone', '
    [['CR', 'Central Railway (Pune Division)', 'https://cr.indianrailways.gov.in/', 'Asia/Kolkata', 'en']])
 wr('stops.txt', ['stop_id', 'stop_code', 'stop_name', 'stop_lat', 'stop_lon', 'location_type'],
    [[r['station_code'], r['station_code'], r['stop_name'], f"{osm[int(r['osm_node'])]['lat']:.6f}", f"{osm[int(r['osm_node'])]['lon']:.6f}", 0] for r in st])
-wr('routes.txt', ['route_id', 'agency_id', 'route_short_name', 'route_long_name', 'route_type', 'network_id'],
-   [['PUNE_LNL', 'CR', 'Pune-Lonavla', 'Pune Junction - Lonavala (suburban EMU, all stations)', 2, 'pune_suburban']])
+wr('routes.txt', ['route_id', 'agency_id', 'route_short_name', 'route_long_name', 'route_type'],
+   [['PUNE_LNL', 'CR', 'Pune-Lonavla', 'Pune Junction - Lonavala (suburban EMU, all stations)', 2]])
+wr('networks.txt', ['network_id', 'network_name'], [['pune_suburban', 'Pune Suburban Railway']])
+wr('route_networks.txt', ['network_id', 'route_id'], [['pune_suburban', 'PUNE_LNL']])
 # Schedule: Central Railway Pune-Lonavla-Pune time table w.e.f. 01.01.2026 (data/timetables/, see SOURCES.md)
 ch = {r['station_code']: float(r['osm_km_from_pune']) for r in rd(D('osm_chainage.csv'))}
 shape = rd(D('shape_pune_lonavala.csv')); total = float(shape[-1]['km_from_pune'])
@@ -50,12 +52,17 @@ pairs = rd(D('fares', 'pair_fares.csv'))
 CLS = {'second': 'Second class', 'first': 'First class'}
 prods = sorted({(c, int(p[c])) for p in pairs for c in CLS})
 wr('rider_categories.txt', ['rider_category_id', 'rider_category_name', 'is_default_fare_category', 'eligibility_url'], [['adult', 'Adult', 1, '']])
-wr('fare_products.txt', ['fare_product_id', 'fare_product_name', 'rider_category_id', 'amount', 'currency'],
-   [[f'sj_{c}_{a}', f'{CLS[c]} single journey \u20b9{a}', 'adult', f'{a:.2f}', 'INR'] for c, a in prods])
+MEDIA = [('paper_ticket', 'Journey ticket (booking office or ATVM)', 1), ('uts_app', 'UTS', 4)]  # as in Mumbai-Suburban-Rail-GTFS
+wr('fare_media.txt', ['fare_media_id', 'fare_media_name', 'fare_media_type'], [[m, n, t] for m, n, t in MEDIA])
+wr('fare_products.txt', ['fare_product_id', 'fare_product_name', 'rider_category_id', 'fare_media_id', 'amount', 'currency'],
+   [[f'sj_{c}_{a}', f'{CLS[c]} single journey \u20b9{a}', 'adult', m, f'{a:.2f}', 'INR'] for c, a in prods for m, _, _ in MEDIA])
 wr('areas.txt', ['area_id', 'area_name'], [[r['station_code'], r['stop_name']] for r in st])
 wr('stop_areas.txt', ['area_id', 'stop_id'], [[r['station_code'], r['station_code']] for r in st])
 legs = [['pune_suburban', p['from_code'], p['to_code'], f"sj_{c}_{int(p[c])}"] for p in pairs for c in CLS]
 wr('fare_leg_rules.txt', ['network_id', 'from_area_id', 'to_area_id', 'fare_product_id'], legs)
+# A journey that changes trains (e.g. Shivajinagar short -> through train) is one ticket priced on the whole route: join consecutive legs
+# on the same network into one effective fare leg (the Mumbai feed's approach; no fare_transfer_rules, which would add a second fare).
+wr('fare_leg_join_rules.txt', ['from_network_id', 'to_network_id'], [['pune_suburban', 'pune_suburban']])
 
 wr('feed_info.txt', ['feed_publisher_name', 'feed_publisher_url', 'feed_lang', 'feed_start_date', 'feed_end_date', 'feed_version', 'feed_contact_url'],
    [['TracksideTransport (community-maintained, unofficial)',
@@ -68,4 +75,4 @@ zp = os.path.join(REL, 'pune-suburban-rail-gtfs.zip')
 with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
     for n in sorted(os.listdir(OUT)):
         if n.endswith('.txt'): z.write(os.path.join(OUT, n), n)
-print('wrote', zp, sorted(os.listdir(OUT)), 'products', len(prods), 'legs', len(legs))
+print('wrote', zp, sorted(os.listdir(OUT)), 'products', len(prods) * len(MEDIA), 'legs', len(legs))

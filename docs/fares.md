@@ -39,7 +39,16 @@ Indian Railways charges on its own station-distance table, which could not be ob
 - **First Class, rule:** the Mumbai repository's first-class rule (`ceil5(basic x 1.05)`) reproduces its published Western Railway Churchgate-chart fares in the 1-10 km slab (Rs 25), where MUTP is Rs 0, and in other slabs once MUTP is added (see its `fare_check.md`). That confirms the GST and rounding steps; the Pune amounts are the same rule without MUTP.
 - **First Class, Pune:** **no official Central Railway, Railway Board or press figure for a Pune First Class ticket was found.** An aggregator listing (ixigo, Nov 2026) shows "FC INR 295" for Pune - Lonavala (64 km) and for Talegaon - Pune (34 km) alike, which cannot be a distance fare and appears to be a placeholder; it was not used. So the Pune First Class amounts rest on the rule above and have not been confirmed against a Pune ticket.
 
-## 4. Not included
+## 4. In the GTFS
+
+Same model as the Mumbai feed (`docs/fare_method.md` there), for one network.
+
+- `fare_leg_rules.txt`: 544 rules, one per directed pair and class (network `pune_suburban`, areas = stations).
+- `fare_products.txt`: 20 rows = 10 amounts (3 Second, 7 First) x 2 media. `fare_media.txt`: `paper_ticket` (type 1: booking office or ATVM) and `uts_app` (type 4: mobile app). Both media are priced the same, as in Mumbai. The Central Railway portal now links the RailOne app for unreserved tickets; the feed keeps the Mumbai media ids and names.
+- `networks.txt` / `route_networks.txt`: network `pune_suburban` = route `PUNE_LNL`.
+- `fare_leg_join_rules.txt`: `pune_suburban` to `pune_suburban`. Pune is one line, so this only matters for journeys that change trains at an intermediate station: a trip on a short working (21 of the 42 trips start or end at Shivajinagar or Talegaon) followed by a through train is priced as one ticket on the end-to-end pair, not as two. `fare_transfer_rules` are deliberately not used (they would add a transfer fare to each leg's fare).
+
+## 5. Not included
 
 - Child (half) fares, return tickets, season tickets (MST/QST): GTFS Fares v2 has no product for a validity period; concession and quota tickets.
 - Pune - Daund - Baramati DEMUs (ordinary non-suburban services).
