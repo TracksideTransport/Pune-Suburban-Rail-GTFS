@@ -1,1 +1,43 @@
-route_id,service_id,trip_id,trip_headsign,direction_id
+route_id,service_id,trip_id,trip_headsign,trip_short_name,direction_id,shape_id
+PUNE_LNL,daily,99802,Lonavala,99802,0,shp_up
+PUNE_LNL,daily,99804,Lonavala,99804,0,shp_up
+PUNE_LNL,daily,99806,Lonavala,99806,0,shp_up
+PUNE_LNL,daily,99808,Lonavala,99808,0,shp_up
+PUNE_LNL,daily,99810,Lonavala,99810,0,shp_up
+PUNE_LNL,daily,99812,Lonavala,99812,0,shp_up
+PUNE_LNL,daily,99814,Lonavala,99814,0,shp_up
+PUNE_LNL,daily,99816,Lonavala,99816,0,shp_up
+PUNE_LNL,daily,99818,Lonavala,99818,0,shp_up
+PUNE_LNL,daily,99820,Lonavala,99820,0,shp_up
+PUNE_LNL,daily,99822,Lonavala,99822,0,shp_up
+PUNE_LNL,daily,99824,Lonavala,99824,0,shp_up
+PUNE_LNL,daily,99826,Lonavala,99826,0,shp_up
+PUNE_LNL,daily,99828,Lonavala,99828,0,shp_up
+PUNE_LNL,daily,99830,Lonavala,99830,0,shp_up
+PUNE_LNL,daily,99832,Lonavala,99832,0,shp_up
+PUNE_LNL,daily,99834,Lonavala,99834,0,shp_up
+PUNE_LNL,daily,99902,Talegaon,99902,0,shp_up
+PUNE_LNL,daily,99904,Talegaon,99904,0,shp_up
+PUNE_LNL,daily,99906,Talegaon,99906,0,shp_up
+PUNE_LNL,daily,99908,Talegaon,99908,0,shp_up
+PUNE_LNL,daily,99801,Pune Junction,99801,1,shp_down
+PUNE_LNL,daily,99803,Shivajinagar,99803,1,shp_down
+PUNE_LNL,daily,99805,Pune Junction,99805,1,shp_down
+PUNE_LNL,daily,99807,Pune Junction,99807,1,shp_down
+PUNE_LNL,daily,99809,Shivajinagar,99809,1,shp_down
+PUNE_LNL,daily,99811,Shivajinagar,99811,1,shp_down
+PUNE_LNL,daily,99813,Pune Junction,99813,1,shp_down
+PUNE_LNL,daily,99815,Shivajinagar,99815,1,shp_down
+PUNE_LNL,daily,99817,Shivajinagar,99817,1,shp_down
+PUNE_LNL,daily,99819,Shivajinagar,99819,1,shp_down
+PUNE_LNL,daily,99821,Pune Junction,99821,1,shp_down
+PUNE_LNL,daily,99823,Shivajinagar,99823,1,shp_down
+PUNE_LNL,daily,99825,Pune Junction,99825,1,shp_down
+PUNE_LNL,daily,99827,Pune Junction,99827,1,shp_down
+PUNE_LNL,daily,99829,Pune Junction,99829,1,shp_down
+PUNE_LNL,daily,99831,Pune Junction,99831,1,shp_down
+PUNE_LNL,daily,99833,Pune Junction,99833,1,shp_down
+PUNE_LNL,daily,99901,Pune Junction,99901,1,shp_down
+PUNE_LNL,daily,99903,Pune Junction,99903,1,shp_down
+PUNE_LNL,daily,99905,Pune Junction,99905,1,shp_down
+PUNE_LNL,daily,99907,Pune Junction,99907,1,shp_down

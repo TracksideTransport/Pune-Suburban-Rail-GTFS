@@ -1,5 +1,6 @@
-Map data (stop coordinates; distances used to choose fare slabs): (c) OpenStreetMap contributors, ODbL 1.0 - https://www.openstreetmap.org/copyright
-Fare table: Ministry of Railways (Railway Board), Government of India - Commercial Circular 24 of 2025, enclosure "Basic fare of ORDINARY SERVICES w.e.f 26.12.2025" (Suburban, Second Class)
+Timetable: Central Railway, Pune-Lonavla-Pune Time Table w.e.f. 01.01.2026 (Central Railway portal, retrieved 28 Nov 2026) - see data/timetables/SOURCES.md
+Map data (stop coordinates, shapes; distances used to choose fare slabs): (c) OpenStreetMap contributors, ODbL 1.0 - https://www.openstreetmap.org/copyright
+Fare table: Ministry of Railways (Railway Board), Government of India - Coaching Tariff TAG 2026 and Commercial Circular 24 of 2025, enclosure "Basic fare of ORDINARY SERVICES w.e.f 26.12.2025" (Suburban, Second Class)
 Fare policy: Press Information Bureau, Government of India, PRID 2208532 (25 Dec 2025) - no change in suburban fares
 Station list and codes: Wikipedia contributors, CC BY-SA 4.0 - https://en.wikipedia.org/w/index.php?oldid=1386361377
 This feed is UNOFFICIAL and is not produced, endorsed or verified by Indian Railways, Central Railway, CRIS or IRCTC.

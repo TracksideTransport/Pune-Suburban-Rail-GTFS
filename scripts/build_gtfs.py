@@ -2,7 +2,7 @@
 """Assemble the Pune Suburban Rail GTFS feed (static + GTFS Fares v2) from data/.
 
 Inputs: data/stations.csv, data/osm/stations_raw.json (stop coordinates, OSM), data/fares/second_class_pairs.csv.
-Optional: data/timetables/trips.csv + stop_times.csv (not present in v1: no lawful, current timetable source, see README).
+data/timetables/{trips,stop_times,calendar}.csv (Central Railway time table w.e.f. 01.01.2026), data/shape_pune_lonavala.csv, data/osm_chainage.csv.
 Outputs: gtfs/*.txt and release/pune-suburban-rail-gtfs.zip
 """
 import csv, datetime, json, os, zipfile
@@ -25,13 +25,25 @@ wr('stops.txt', ['stop_id', 'stop_code', 'stop_name', 'stop_lat', 'stop_lon', 'l
    [[r['station_code'], r['station_code'], r['stop_name'], f"{osm[int(r['osm_node'])]['lat']:.6f}", f"{osm[int(r['osm_node'])]['lon']:.6f}", 0] for r in st])
 wr('routes.txt', ['route_id', 'agency_id', 'route_short_name', 'route_long_name', 'route_type', 'network_id'],
    [['PUNE_LNL', 'CR', 'Pune-Lonavla', 'Pune Junction - Lonavala (suburban EMU, all stations)', 2, 'pune_suburban']])
-# Schedule: only if a timetable source has been added (none in v1)
-trips = rd(D('timetables', 'trips.csv')) if os.path.exists(D('timetables', 'trips.csv')) else []
-stop_times = rd(D('timetables', 'stop_times.csv')) if os.path.exists(D('timetables', 'stop_times.csv')) else []
-wr('trips.txt', ['route_id', 'service_id', 'trip_id', 'trip_headsign', 'direction_id'], [[t['route_id'], t['service_id'], t['trip_id'], t['trip_headsign'], t['direction_id']] for t in trips])
-wr('stop_times.txt', ['trip_id', 'arrival_time', 'departure_time', 'stop_id', 'stop_sequence', 'timepoint'], [[s['trip_id'], s['arrival_time'], s['departure_time'], s['stop_id'], s['stop_sequence'], s['timepoint']] for s in stop_times])
-wr('calendar.txt', ['service_id', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'start_date', 'end_date'],
-   [[c['service_id']] + [c[d] for d in ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')] + [START, END] for c in (rd(D('timetables', 'calendar.csv')) if os.path.exists(D('timetables', 'calendar.csv')) else [])])
+# Schedule: Central Railway Pune-Lonavla-Pune time table w.e.f. 01.01.2026 (data/timetables/, see SOURCES.md)
+ch = {r['station_code']: float(r['osm_km_from_pune']) for r in rd(D('osm_chainage.csv'))}
+shape = rd(D('shape_pune_lonavala.csv')); total = float(shape[-1]['km_from_pune'])
+trips = rd(D('timetables', 'trips.csv')); stop_times = rd(D('timetables', 'stop_times.csv'))
+last_seq = {}
+for x in stop_times: last_seq[x['trip_id']] = max(last_seq.get(x['trip_id'], 0), int(x['stop_sequence']))
+def sd(x):  # distance along the shape of the trip's direction (km)
+    return ch[x['stop_id']] if x['direction_id'] == '0' else total - ch[x['stop_id']]
+wr('shapes.txt', ['shape_id', 'shape_pt_sequence', 'shape_pt_lat', 'shape_pt_lon', 'shape_dist_traveled'],
+   [['shp_up', r['seq'], r['lat'], r['lon'], r['km_from_pune']] for r in shape] +
+   [['shp_down', i + 1, r['lat'], r['lon'], f"{total - float(r['km_from_pune']):.3f}"] for i, r in enumerate(reversed(shape))])
+wr('trips.txt', ['route_id', 'service_id', 'trip_id', 'trip_headsign', 'trip_short_name', 'direction_id', 'shape_id'],
+   [[t['route_id'], t['service_id'], t['trip_id'], t['trip_headsign'], t['trip_id'], t['direction_id'], 'shp_up' if t['direction_id'] == '0' else 'shp_down'] for t in trips])
+wr('stop_times.txt', ['trip_id', 'arrival_time', 'departure_time', 'stop_id', 'stop_sequence', 'pickup_type', 'drop_off_type', 'shape_dist_traveled', 'timepoint'],
+   [[x['trip_id'], x['arrival_time'], x['departure_time'], x['stop_id'], x['stop_sequence'],
+     1 if int(x['stop_sequence']) == last_seq[x['trip_id']] else 0, 1 if x['stop_sequence'] == '1' else 0, f'{sd(x):.3f}', x['timepoint']] for x in stop_times])
+DAYS = ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')
+wr('calendar.txt', ['service_id'] + list(DAYS) + ['start_date', 'end_date'],
+   [[c['service_id']] + [c[d] for d in DAYS] + [START, END] for c in rd(D('timetables', 'calendar.csv'))])
 
 # --- GTFS Fares v2: Second Class adult only ---
 pairs = rd(D('fares', 'second_class_pairs.csv'))
@@ -51,8 +63,8 @@ wr('feed_info.txt', ['feed_publisher_name', 'feed_publisher_url', 'feed_lang', '
    [['Pune-Suburban-Rail-GTFS contributors (UNOFFICIAL, not affiliated with Indian Railways, Central Railway, CRIS or IRCTC). Stop locations (c) OpenStreetMap contributors, ODbL 1.0',
      REPO, 'en', START, END, VERSION, REPO]])
 wr('attributions.txt', ['attribution_id', 'organization_name', 'is_producer', 'is_operator', 'is_authority', 'attribution_url'],
-   [['osm', '(c) OpenStreetMap contributors, ODbL 1.0 (stop coordinates; fare distance bands)', 1, 0, 0, 'https://www.openstreetmap.org/copyright'],
-    ['cr', 'Central Railway (operator); fare table per Railway Board Commercial Circular 24 of 2025, Ministry of Railways, Government of India', 0, 1, 1, 'https://cr.indianrailways.gov.in/'],
+   [['osm', '(c) OpenStreetMap contributors, ODbL 1.0 (stop coordinates, shapes.txt; fare distance bands)', 1, 0, 0, 'https://www.openstreetmap.org/copyright'],
+    ['cr', 'Central Railway (operator); timetable: Pune-Lonavla-Pune Time Table w.e.f. 01.01.2026 (Central Railway portal); fare table per Railway Board Commercial Circular 24 of 2025 and TAG 2026, Ministry of Railways, Government of India', 0, 1, 1, 'https://cr.indianrailways.gov.in/'],
     ['ttx', 'Pune-Suburban-Rail-GTFS contributors (unofficial compilation)', 1, 0, 0, REPO]])
 zp = os.path.join(REL, 'pune-suburban-rail-gtfs.zip')
 with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:

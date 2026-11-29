@@ -1,0 +1,43 @@
+route_id,service_id,trip_id,trip_headsign,direction_id
+PUNE_LNL,daily,99802,Lonavala,0
+PUNE_LNL,daily,99804,Lonavala,0
+PUNE_LNL,daily,99806,Lonavala,0
+PUNE_LNL,daily,99808,Lonavala,0
+PUNE_LNL,daily,99810,Lonavala,0
+PUNE_LNL,daily,99812,Lonavala,0
+PUNE_LNL,daily,99814,Lonavala,0
+PUNE_LNL,daily,99816,Lonavala,0
+PUNE_LNL,daily,99818,Lonavala,0
+PUNE_LNL,daily,99820,Lonavala,0
+PUNE_LNL,daily,99822,Lonavala,0
+PUNE_LNL,daily,99824,Lonavala,0
+PUNE_LNL,daily,99826,Lonavala,0
+PUNE_LNL,daily,99828,Lonavala,0
+PUNE_LNL,daily,99830,Lonavala,0
+PUNE_LNL,daily,99832,Lonavala,0
+PUNE_LNL,daily,99834,Lonavala,0
+PUNE_LNL,daily,99902,Talegaon,0
+PUNE_LNL,daily,99904,Talegaon,0
+PUNE_LNL,daily,99906,Talegaon,0
+PUNE_LNL,daily,99908,Talegaon,0
+PUNE_LNL,daily,99801,Pune Junction,1
+PUNE_LNL,daily,99803,Shivajinagar,1
+PUNE_LNL,daily,99805,Pune Junction,1
+PUNE_LNL,daily,99807,Pune Junction,1
+PUNE_LNL,daily,99809,Shivajinagar,1
+PUNE_LNL,daily,99811,Shivajinagar,1
+PUNE_LNL,daily,99813,Pune Junction,1
+PUNE_LNL,daily,99815,Shivajinagar,1
+PUNE_LNL,daily,99817,Shivajinagar,1
+PUNE_LNL,daily,99819,Shivajinagar,1
+PUNE_LNL,daily,99821,Pune Junction,1
+PUNE_LNL,daily,99823,Shivajinagar,1
+PUNE_LNL,daily,99825,Pune Junction,1
+PUNE_LNL,daily,99827,Pune Junction,1
+PUNE_LNL,daily,99829,Pune Junction,1
+PUNE_LNL,daily,99831,Pune Junction,1
+PUNE_LNL,daily,99833,Pune Junction,1
+PUNE_LNL,daily,99901,Pune Junction,1
+PUNE_LNL,daily,99903,Pune Junction,1
+PUNE_LNL,daily,99905,Pune Junction,1
+PUNE_LNL,daily,99907,Pune Junction,1

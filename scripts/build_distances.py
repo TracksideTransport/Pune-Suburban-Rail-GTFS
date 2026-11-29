@@ -2,7 +2,7 @@
 """Station chainage along the OSM main line (Pune Junction -> Lonavala), read-only use of OSM (c) OpenStreetMap contributors, ODbL 1.0.
 
 Graph = railway=rail ways with no `service` tag and usage != military. Shortest path Pune Junction -> Lonavala; each station node is
-projected onto that polyline. Output data/osm_chainage.csv (km from Pune Junction, 3 d.p.). These are *OSM geometry* distances, NOT
+projected onto that polyline. Outputs data/osm_chainage.csv and data/shape_pune_lonavala.csv (the routed polyline used for shapes.txt) (km from Pune Junction, 3 d.p.). These are *OSM geometry* distances, NOT
 the Indian Railways tariff distances; build_fares.py only publishes a fare where the fare is the same across the whole uncertainty band.
 """
 import csv, heapq, json, math, os
@@ -53,4 +53,8 @@ for r in st:
 with open(os.path.join(ROOT, 'data/osm_chainage.csv'), 'w', newline='') as f:
     w = csv.writer(f, lineterminator='\n'); w.writerow(['station_code', 'osm_km_from_pune', 'station_offset_from_track_m'])
     for o in out: w.writerow(o)
+with open(os.path.join(ROOT, 'data/shape_pune_lonavala.csv'), 'w', newline='') as f:
+    w = csv.writer(f, lineterminator='\n'); w.writerow(['seq', 'lat', 'lon', 'km_from_pune'])
+    for i, n in enumerate(path): w.writerow([i + 1, f'{nodes[n][0]:.6f}', f'{nodes[n][1]:.6f}', f'{cum[i]:.3f}'])
 for o in out: print(*o)
+print('shape points', len(path), 'length km', round(cum[-1], 3))
