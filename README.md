@@ -1,5 +1,7 @@
 # Pune-Suburban-Rail-GTFS
 
+[![Validate GTFS](https://github.com/TracksideTransport/Pune-Suburban-Rail-GTFS/actions/workflows/validate.yml/badge.svg)](https://github.com/TracksideTransport/Pune-Suburban-Rail-GTFS/actions/workflows/validate.yml)
+
 > **COMMUNITY-GENERATED AND COMMUNITY-MAINTAINED. UNOFFICIAL.** This feed is compiled and maintained by volunteers. It is not produced, endorsed, verified or supported by, and not affiliated with, Indian Railways, the Railway Board, Central Railway, CRIS or IRCTC. Times come from Central Railway's public time table, and fares are computed from the official fare table, so either may be wrong or out of date. **Always check times and fares on official channels (station counter, ATVM, RailOne) before you buy a ticket.**
 
 ## Community notes
