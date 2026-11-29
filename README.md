@@ -1,10 +1,19 @@
 # Pune-Suburban-Rail-GTFS
 
-> **UNOFFICIAL.** This project is not produced, endorsed, verified or supported by Indian Railways, the Railway Board, Central Railway, CRIS or IRCTC. Fares may be wrong or out of date. **Always confirm times and fares on official channels (station counter, ATVM, RailOne) before buying a ticket.**
+> **COMMUNITY-GENERATED AND COMMUNITY-MAINTAINED. UNOFFICIAL.** This feed is compiled and maintained by volunteers. It is not produced, endorsed, verified or supported by, and not affiliated with, Indian Railways, the Railway Board, Central Railway, CRIS or IRCTC. Times come from Central Railway's public time table, and fares are computed from the official fare table, so either may be wrong or out of date. **Always check times and fares on official channels (station counter, ATVM, RailOne) before you buy a ticket.**
+
+## Community notes
+
+- **Who maintains this:** the community, through GitHub. There is no official owner. Corrections are welcome: open an [issue](https://github.com/TracksideTransport/Pune-Suburban-Rail-GTFS/issues) or send a pull request.
+- **Timetable corrections:** give the train number, station, date and what differs. If you can, cite a newer official Central Railway time table. Fixes go into the scripts and `data/`, then the feed is rebuilt and re-validated (`make all`, `make validate`; 0 errors required).
+- **Fares in this feed:** every ordered pair of the 17 stations (272 pairs) is priced in **Second Class** and **First Class**, for adult single journeys only. There are 10 `fare_products` (one per class and amount). Child, season and concession fares are not included.
+- **How fares are worked out:** the fare for each pair is computed from the official Railway Board fare table (TAG 2026 and Commercial Circular 24/2025). Second Class is the table's minimum chargeable fare. First Class is the basic fare plus 5% GST, rounded up to the next Rs 5. The distance used is the OpenStreetMap track distance plus 0.3 km, rounded. No fare has been read off a ticket.
+- **Unconfirmed parts:** 64 of 272 pairs are near a slab edge and could be one slab off. These are flagged in `near_slab_edge` in `data/fares/pair_fares.csv`. **First Class is unconfirmed:** no official or press figure for a Pune First Class fare was found. Second Class from Pune Junction matches a third-party listing. Details: [`docs/fares.md`](docs/fares.md).
+- **Fare corrections from real tickets are very welcome**, First Class most of all. Open an issue with the stations, the class, the fare paid and the date, plus a photo or a RailOne/UTS screenshot if you can.
 
 A community GTFS feed for the **Pune Suburban Railway** (Central Railway EMU locals, Pune Junction - Lonavala, with the Pune - Talegaon and Shivajinagar short workings on the same line) with **GTFS Fares v2** computed fares (Second and First Class). It is modelled on [Indian-Railways-GTFS](https://github.com/TracksideTransport/Indian-Railways-GTFS) and keeps the same structure. It does not scrape NTES, IRCTC, RailRadar or other third-party timetable sites and uses no unofficial APIs. The timetable comes from the Central Railway portal and the fares are computed from the official Railway Board fare table.
 
-## Status of feed version `ps-20261128.3`: stops, route, **timetable**, shapes and computed fares
+## Status of feed version `ps-20261128.4`: stops, route, **timetable**, shapes and computed fares
 
 | Item | State |
 |---|---|
@@ -55,5 +64,5 @@ make validate VALIDATOR=/path/to/gtfs-validator-8.0.1-cli.jar
 
 - **Code** (`scripts/`): MIT, see `LICENSE`.
 - **Data**: see `DATA_LICENSE.md`. The feed as a whole is **ODbL 1.0** because it contains OpenStreetMap-derived stop locations: (c) OpenStreetMap contributors. Wikipedia contributors (CC BY-SA 4.0) for station names and codes. The Central Railway time table, Railway Board fare table, circulars and press releases are cited as sources of fact.
-- Attribution is in `gtfs/feed_info.txt`, `gtfs/attributions.txt` and `attributions.txt`.
+- Attribution is in `gtfs/attributions.txt` and `attributions.txt`. The feed is community-generated and unofficial (see the note at the top).
 - **This project never edits OpenStreetMap.** All OSM access is read-only.

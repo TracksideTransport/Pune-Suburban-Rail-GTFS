@@ -58,12 +58,12 @@ legs = [['pune_suburban', p['from_code'], p['to_code'], f"sj_{c}_{int(p[c])}"] f
 wr('fare_leg_rules.txt', ['network_id', 'from_area_id', 'to_area_id', 'fare_product_id'], legs)
 
 wr('feed_info.txt', ['feed_publisher_name', 'feed_publisher_url', 'feed_lang', 'feed_start_date', 'feed_end_date', 'feed_version', 'feed_contact_url'],
-   [['Pune-Suburban-Rail-GTFS contributors (UNOFFICIAL, not affiliated with Indian Railways, Central Railway, CRIS or IRCTC). Stop locations (c) OpenStreetMap contributors, ODbL 1.0',
+   [['TracksideTransport (community-maintained, unofficial)',
      REPO, 'en', START, END, VERSION, REPO]])
 wr('attributions.txt', ['attribution_id', 'organization_name', 'is_producer', 'is_operator', 'is_authority', 'attribution_url'],
    [['osm', '(c) OpenStreetMap contributors, ODbL 1.0 (stop coordinates, shapes.txt; fare distance bands)', 1, 0, 0, 'https://www.openstreetmap.org/copyright'],
     ['cr', 'Central Railway (operator); timetable: Pune-Lonavla-Pune Time Table w.e.f. 01.01.2026 (Central Railway portal); fare table per Railway Board Commercial Circular 24 of 2025 and TAG 2026, Ministry of Railways, Government of India', 0, 1, 1, 'https://cr.indianrailways.gov.in/'],
-    ['ttx', 'Pune-Suburban-Rail-GTFS contributors (unofficial compilation)', 1, 0, 0, REPO]])
+    ['ttx', 'TracksideTransport (community-maintained, unofficial)', 1, 0, 0, REPO]])
 zp = os.path.join(REL, 'pune-suburban-rail-gtfs.zip')
 with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
     for n in sorted(os.listdir(OUT)):
