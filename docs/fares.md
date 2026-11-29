@@ -1,32 +1,45 @@
-# Pune suburban fares: what is published and why
+# How the Pune suburban fares are computed
 
-## Official table
+> **UNOFFICIAL.** Fares are computed from the official Railway Board tariff; they are not an official fare list. Confirm at the booking office, an ATVM or the RailOne app before travelling.
 
-Railway Board, **Commercial Circular 24 of 2025** (25 Dec 2025), enclosure *Basic fare of ORDINARY SERVICES w.e.f 26.12.2025*, columns **Suburban / Second Class / Minimum Chargeable fare** and **Suburban / First Class / Basic Fare**. The circular and [PIB PRID 2208532](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2208532) (25 Dec 2025) state that suburban single-journey fares did **not** change on 26 Dec 2025.
+The feed prices **every ordered pair of the 17 stations** (272 directed pairs, 63.9 km at most) for adult single journeys in **Second Class** and **First Class**. The method is the one used by [Mumbai-Suburban-Rail-GTFS](https://github.com/TracksideTransport/Mumbai-Suburban-Rail-GTFS/blob/main/docs/fare_method.md), without Mumbai's MUTP and CIDCO surcharges. Fare amounts are what the tariff charges for the pair's chargeable distance; the only estimated input is that **chargeable distance**.
 
-- Circular (official): <https://indianrailways.gov.in/railwayboard/uploads/directorate/traffic_comm/Comm_Cir_2025/CC_24_2025.pdf>. 
-- The same table, as selectable text, is in the Railway Board *Coaching Tariff* (TAG 2026) "Fares.pdf" (<https://rb.indianrailways.gov.in/uploads/directorate/coaching/TAG_2026/Fares.pdf>, "Basic fare of ORDINARY SERVICES w.e.f 01.07.2025", sha256 `ff46c8ffd503b07cc8e0248f062f4482ba1b25e78f109bd2483e03ad7bd14134`). The 16 slabs transcribed here (1-80 km, all four suburban columns used) were compared programmatically with it: no differences.
-- First transcribed from the [CommercialPedia-hosted scan](https://pdfs.commercialpedia.in/downloads/railway-letters/2025-commercial-circular-24-passenger-basic-fare-rationalization.pdf) (page 5 of 61, slabs 1-80 km transcribed to `data/fares/suburban_fare_table_2025-12-26.csv`; "Other charges" on page 4).
-- The Second Class **basic fare** column matches the Railway Board "Revised Second Ordinary (Suburban) Fare Table" (`rb.indianrailways.gov.in/uploads/directorate/Rev-2nd-ordy-Suburban_240614.pdf`, seen only as a search excerpt for slabs 1-80 km).
-- "Other charges" (page 4): Suburban Second and First Class have **no reservation fee and no superfast charge**.
+## 1. Tariff (official)
 
-## What a Second Class ticket costs
+| Class | Single-journey fare |
+|---|---|
+| Second | the table's **Minimum chargeable fare** for the distance slab (no surcharge: MUTP, CC 77/2012, applies only to Mumbai) |
+| First | `ceil5(basic fare x 1.05)`: basic fare of the slab plus 5% GST, rounded **up** to the next Rs 5 |
 
-The fare charged is the **Minimum Chargeable fare** of the distance slab (the basic fare is lower or higher by a rupee or two and is not what is charged: for example 61-65 km has basic 14 and chargeable 15, and the full Pune Junction - Lonavala ticket is 15).
+- **Basic fares:** Railway Board *Coaching Tariff* (TAG 2026) "Basic fare of ORDINARY SERVICES w.e.f 01.07.2025" (<https://rb.indianrailways.gov.in/uploads/directorate/coaching/TAG_2026/Fares.pdf>, sha256 `ff46c8ffd503b07cc8e0248f062f4482ba1b25e78f109bd2483e03ad7bd14134`) and the same table in the enclosure to Commercial Circular 24 of 2025 (w.e.f. 26.12.2025). The suburban columns are identical in both, and [PIB PRID 2208532](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2208532) states that suburban single-journey fares did not change on 26 Dec 2025. Slabs 1-80 km are in `data/fares/suburban_fare_table_2025-12-26.csv` and were compared programmatically with the TAG text: no differences. (They were first read from the [CommercialPedia scan](https://pdfs.commercialpedia.in/downloads/railway-letters/2025-commercial-circular-24-passenger-basic-fare-rationalization.pdf), page 5.)
+- **Rounding:** Coaching Tariff Explanatory Notes para 5: 5.1 all classes except second suburban round up to the next Rs 5; 5.2 second suburban: last digit 1 or 6 rounds down, 2-4 to 5, 7-9 to 10 (as cited in the Mumbai repository, which read them from <https://rb.indianrailways.gov.in/uploads/directorate/Explanatory_Note_and_FareTable.pdf>). `scripts/compute_pair_fares.py` asserts that the table's own minimum chargeable fare equals the Note 5.2 rounding of its basic fare for every slab.
+- **GST:** 5% on First Class, none on Second Class (as in the Mumbai method; Commercial Circular 11/2022 says GST applies "as applicable").
+- No reservation fee, superfast charge or other surcharge applies to suburban tickets (Circular 24 of 2025, "Other charges").
 
-| Slab (km) | 1-20 | 21-45 | 46-70 |
-|---|---|---|---|
-| Second Class chargeable fare | 5 | 10 | 15 |
+| Slab (km) | 1-10 | 11-15 | 16-25 | 26-35 | 36-45 | 46-50 | 51-55 | 56-60 | 61-65 | 66-70 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| First class basic fare | 23 | 32 | 50 | 72 | 77 | 81 | 85 | 89 | 90 | 94 |
+| First class fare (x 1.05, up to Rs 5) | 25 | 35 | 55 | 80 | 85 | 90 | 90 | 95 | 95 | 100 |
+| Second class fare | 5 | 5 | 5-10 | 10 | 10 | 15 | 15 | 15 | 15 | 15 |
 
-## Which pairs are published
+(Second class by slab: 1-20 km Rs 5, 21-45 km Rs 10, 46-70 km Rs 15.)
 
-The charged (tariff) distance of each pair is not published by any source reachable from here. The feed therefore uses the OSM track distance between the two stations (`data/osm_chainage.csv`; Pune Junction - Lonavala 63.9 km against the 63 km Wikipedia gives), widens it by +/-1.5 km (`DIST_TOL_KM`), and publishes a pair **only if the fare is identical across the whole band**. 125 of the 136 pairs pass (65 at Rs 5, 48 at Rs 10, 12 at Rs 15), each in both directions (250 `fare_leg_rules`). The other 11 sit within 1.5 km of the 20/21 km or 45/46 km slab edge and are **not published** (`data/fares/unpublished_pairs.csv`). They can be added once the official tariff distance or the as-sold fare is known.
+## 2. Chargeable distance (estimated from OpenStreetMap)
 
-This is a computed fare: a lookup in the official fare table at a bounded distance. It has **not** been checked against a ticket sold by Indian Railways (sales are at counters, ATVMs and the RailOne app, which need a person). As a cross-check only, a third-party 2024 listing of Second Class fares from Pune Junction (punelonavalalocal.com; not used as a data source) agrees with all 15 pairs from Pune Junction that are published here; for Akurdi (not published here, 19.7 km by OSM) it lists Rs 5, which is the cheaper candidate.
+Indian Railways charges on its own station-distance table, which could not be obtained (the Central Railway time table prints no kilometres). As for Mumbai, the distance is measured on OpenStreetMap track geometry:
 
-## Not published
+- `scripts/build_distances.py` routes the shortest path on the OSM main line from Pune Junction to Lonavala and projects each station onto it (Pune Junction - Lonavala 63.92 km); the pair distance is the difference of the two stations' positions. The line has no alternative route.
+- chargeable km = OSM km + 0.3, rounded to the nearest km (the Mumbai rule).
 
-- **First Class.** The table gives only a *basic* fare for suburban First Class (for example Rs 90 for 61-65 km); unlike Second Class it has no "minimum chargeable fare" column, and Circular 24 only says fares are "rounded off as per existing principles". The amount sold can differ from the basic fare: Mumbai First Class single fares were reported at Rs 85 for CSMT-Thane (33-34 km, slab basic Rs 72) and Rs 100 for CSMT-Kalyan (slab basic Rs 85) (NDTV, 5 May 2022, citing Central Railway), while CSMT-Dadar (Rs 25) and CSMT-Kurla (Rs 50) match the table. So a computed Pune First Class amount would be a guess. First Class does exist on the Pune-Lonavala EMUs (Hindustan Times, 12 Apr 2023). The slab values are kept in the CSV; they can be published once the rounding rule or one sold Pune ticket confirms the amount.
-- Child (half) fares, season tickets, concession and quota tickets.
-- Pune - Daund - Baramati DEMU: not charged on the suburban table, no timetable or distance source, so out of v1.
-- Any IRCTC / NTES / RailRadar data. Nothing here was taken from those sites.
+**Slab edges.** 64 of the 272 directed pairs are flagged in the `near_slab_edge` column of `data/fares/pair_fares.csv`: one km more or less would change the fare in the listed classes. Those fares are the best estimate but may differ from the ticket by one slab. This includes the 11 pairs that earlier versions left out for that reason.
+
+## 3. Checks against published figures
+
+- **Second Class from Pune Junction:** all 16 fares (Rs 5 / 10 / 15 by station) agree with a third-party 2024 listing (punelonavalalocal.com; used as a check only, not as a data source), including Akurdi (Rs 5), which is a flagged near-edge pair.
+- **First Class, rule:** the Mumbai repository's first-class rule (`ceil5(basic x 1.05)`) reproduces its published Western Railway Churchgate-chart fares in the 1-10 km slab (Rs 25), where MUTP is Rs 0, and in other slabs once MUTP is added (see its `fare_check.md`). That confirms the GST and rounding steps; the Pune amounts are the same rule without MUTP.
+- **First Class, Pune:** **no official Central Railway, Railway Board or press figure for a Pune First Class ticket was found.** An aggregator listing (ixigo, Nov 2026) shows "FC INR 295" for Pune - Lonavala (64 km) and for Talegaon - Pune (34 km) alike, which cannot be a distance fare and appears to be a placeholder; it was not used. So the Pune First Class amounts rest on the rule above and have not been confirmed against a Pune ticket.
+
+## 4. Not included
+
+- Child (half) fares, return tickets, season tickets (MST/QST): GTFS Fares v2 has no product for a validity period; concession and quota tickets.
+- Pune - Daund - Baramati DEMUs (ordinary non-suburban services).

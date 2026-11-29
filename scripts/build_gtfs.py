@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Assemble the Pune Suburban Rail GTFS feed (static + GTFS Fares v2) from data/.
 
-Inputs: data/stations.csv, data/osm/stations_raw.json (stop coordinates, OSM), data/fares/second_class_pairs.csv.
+Inputs: data/stations.csv, data/osm/stations_raw.json (stop coordinates, OSM), data/fares/pair_fares.csv.
 data/timetables/{trips,stop_times,calendar}.csv (Central Railway time table w.e.f. 01.01.2026), data/shape_pune_lonavala.csv, data/osm_chainage.csv.
 Outputs: gtfs/*.txt and release/pune-suburban-rail-gtfs.zip
 """
@@ -45,18 +45,16 @@ DAYS = ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sun
 wr('calendar.txt', ['service_id'] + list(DAYS) + ['start_date', 'end_date'],
    [[c['service_id']] + [c[d] for d in DAYS] + [START, END] for c in rd(D('timetables', 'calendar.csv'))])
 
-# --- GTFS Fares v2: Second Class adult only ---
-pairs = rd(D('fares', 'second_class_pairs.csv'))
-amounts = sorted({int(p['second_class_fare_inr']) for p in pairs})
-wr('rider_categories.txt', ['rider_category_id', 'rider_category_name', 'is_default_fare_category'], [['adult', 'Adult', 1]])
+# --- GTFS Fares v2: Second Class and First Class, adult single journey (computed, see docs/fares.md) ---
+pairs = rd(D('fares', 'pair_fares.csv'))
+CLS = {'second': 'Second class', 'first': 'First class'}
+prods = sorted({(c, int(p[c])) for p in pairs for c in CLS})
+wr('rider_categories.txt', ['rider_category_id', 'rider_category_name', 'is_default_fare_category', 'eligibility_url'], [['adult', 'Adult', 1, '']])
 wr('fare_products.txt', ['fare_product_id', 'fare_product_name', 'rider_category_id', 'amount', 'currency'],
-   [[f'SUB_2ND_{a}', 'Second Class suburban single journey (unreserved)', 'adult', f'{a:.2f}', 'INR'] for a in amounts])
+   [[f'sj_{c}_{a}', f'{CLS[c]} single journey \u20b9{a}', 'adult', f'{a:.2f}', 'INR'] for c, a in prods])
 wr('areas.txt', ['area_id', 'area_name'], [[r['station_code'], r['stop_name']] for r in st])
 wr('stop_areas.txt', ['area_id', 'stop_id'], [[r['station_code'], r['station_code']] for r in st])
-legs = []
-for p in pairs:
-    for a, b in ((p['from_code'], p['to_code']), (p['to_code'], p['from_code'])):
-        legs.append(['pune_suburban', a, b, f"SUB_2ND_{int(p['second_class_fare_inr'])}"])
+legs = [['pune_suburban', p['from_code'], p['to_code'], f"sj_{c}_{int(p[c])}"] for p in pairs for c in CLS]
 wr('fare_leg_rules.txt', ['network_id', 'from_area_id', 'to_area_id', 'fare_product_id'], legs)
 
 wr('feed_info.txt', ['feed_publisher_name', 'feed_publisher_url', 'feed_lang', 'feed_start_date', 'feed_end_date', 'feed_version', 'feed_contact_url'],
@@ -70,4 +68,4 @@ zp = os.path.join(REL, 'pune-suburban-rail-gtfs.zip')
 with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
     for n in sorted(os.listdir(OUT)):
         if n.endswith('.txt'): z.write(os.path.join(OUT, n), n)
-print('wrote', zp, sorted(os.listdir(OUT)), 'legs', len(legs))
+print('wrote', zp, sorted(os.listdir(OUT)), 'products', len(prods), 'legs', len(legs))

@@ -1,4 +1,11 @@
 fare_product_id,fare_product_name,rider_category_id,amount,currency
-SUB_2ND_5,Second Class suburban single journey (unreserved),adult,5.00,INR
-SUB_2ND_10,Second Class suburban single journey (unreserved),adult,10.00,INR
-SUB_2ND_15,Second Class suburban single journey (unreserved),adult,15.00,INR
+sj_first_25,First class single journey ₹25,adult,25.00,INR
+sj_first_35,First class single journey ₹35,adult,35.00,INR
+sj_first_55,First class single journey ₹55,adult,55.00,INR
+sj_first_80,First class single journey ₹80,adult,80.00,INR
+sj_first_85,First class single journey ₹85,adult,85.00,INR
+sj_first_90,First class single journey ₹90,adult,90.00,INR
+sj_first_95,First class single journey ₹95,adult,95.00,INR
+sj_second_5,Second class single journey ₹5,adult,5.00,INR
+sj_second_10,Second class single journey ₹10,adult,10.00,INR
+sj_second_15,Second class single journey ₹15,adult,15.00,INR
